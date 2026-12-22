@@ -1,17 +1,21 @@
 package com.github.gv2011.util.http;
 
+import java.net.SocketAddress;
 import java.security.PublicKey;
 
 import com.github.gv2011.util.beans.Bean;
 import com.github.gv2011.util.icol.IList;
 import com.github.gv2011.util.icol.ISortedMap;
 import com.github.gv2011.util.icol.Opt;
+import com.github.gv2011.util.icol.Path;
 import com.github.gv2011.util.sec.CertificateChain;
 import com.github.gv2011.util.sec.Domain;
 
 public interface Request extends HttpMessage, Bean{
 
   Domain host();
+
+  SocketAddress from();
 
   Boolean secure();
 
@@ -23,8 +27,7 @@ public interface Request extends HttpMessage, Bean{
 
   Method method();
 
-  //TODO: replace with Path
-  IList<String> path();
+  Path path();
 
   ISortedMap<String, IList<String>> parameters();
 

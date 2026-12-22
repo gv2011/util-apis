@@ -27,8 +27,19 @@ public final class NumUtils {
 
   private NumUtils(){staticClass();}
 
+  /**
+   * ISO 80000-1 or Java notation
+   */
   public static Decimal parse(final String dec){
-    return num(new BigDecimal(dec));
+    return num(new BigDecimal(dec
+      .replace("\u00A0", "")  // non-breaking space
+      .replace("\u2007", "")  // figure space
+      .replace("\u202F", "")  // narrow no-break space
+      .replace(" ", "")       // space
+      .replace(",", ".")      // decimal comma
+      .replace("\u2212", "-") // Unicode minus sign
+      .replace("×10^", "E")   // ISO-style scientific notation ×10^n
+    ));
   }
 
   public static Opt<Decimal> tryParse(final String dec){

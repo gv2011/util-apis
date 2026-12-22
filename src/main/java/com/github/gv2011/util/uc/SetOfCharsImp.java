@@ -10,6 +10,7 @@ import static com.github.gv2011.util.CharacterType.NON_SPACING_MARK;
 import static com.github.gv2011.util.CharacterType.PARAGRAPH_SEPARATOR;
 import static com.github.gv2011.util.CharacterType.SPACE_SEPARATOR;
 import static com.github.gv2011.util.CharacterType.SURROGATE;
+import static com.github.gv2011.util.Verify.verify;
 import static com.github.gv2011.util.ex.Exceptions.notYetImplemented;
 import static com.github.gv2011.util.icol.ICollections.setOf;
 import static com.github.gv2011.util.icol.ICollections.toISet;
@@ -84,6 +85,10 @@ final class SetOfCharsImp implements SetOfChars{
     return stream().map(mapping.asFunction()).collect(toISet());
   }
 
+  @Override
+  public <F> ISet<F> mapDistinct(final ThrowingFunction<? super UChar, ? extends F> mapping) {
+    return verify(map(mapping), set->set.size()==size());
+  }
 
   private static final ISet<UnicodeScript> LS_SCRIPTS = setOf(COMMON, LATIN);
   private static final ISet<Byte> DIRECTIONALITIES = setOf(

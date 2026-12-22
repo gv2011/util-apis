@@ -1,5 +1,10 @@
 package com.github.gv2011.util.http;
 
+import static com.github.gv2011.util.BeanUtils.beanBuilder;
+import static com.github.gv2011.util.CollectionUtils.pair;
+import static com.github.gv2011.util.icol.ICollections.emptyPath;
+import static com.github.gv2011.util.icol.ICollections.listOf;
+
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.cert.X509Certificate;
@@ -27,6 +32,14 @@ public interface HttpFactory {
 
   default HttpServer createServer(final IList<Pair<Space,RequestHandler>> handlers){
     return createServer(handlers, OptionalInt.empty());
+  }
+
+  default HttpServer createServer(final RequestHandler handler, final OptionalInt httpPort){
+    return createServer(listOf(pair(rootSpace(), handler)), httpPort);
+  }
+
+  default Space rootSpace(){
+    return beanBuilder(Space.class).set(Space::host).to(Opt.empty()).set(Space::path).to(emptyPath()).build();
   }
 
   HttpServer createServer(IList<Pair<Space,RequestHandler>> handlers, OptionalInt httpPort);

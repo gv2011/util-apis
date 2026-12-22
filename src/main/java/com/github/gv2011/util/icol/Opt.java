@@ -57,6 +57,10 @@ public interface Opt<E> extends ISet<E>, StreamAccess<E, Opt<E>>, Constant<E>{
   @Override
   E get();
 
+  default Single<E> present(){
+    return of(get());
+  }
+
   boolean isPresent();
 
   default <F> Opt<F> filter(final Class<F> clazz){
@@ -105,6 +109,11 @@ public interface Opt<E> extends ISet<E>, StreamAccess<E, Opt<E>>, Constant<E>{
   default E orElseThrowMsg(final Supplier<String> message){
     return orElseThrow(()->new IllegalStateException(message.get()));
   }
+
+  @Nullable E orNull();
+//  default @Nullable E orNull(){
+//    return isPresent() ? get() : null;
+//  }
 
   @Override
   default boolean add(final E e) {

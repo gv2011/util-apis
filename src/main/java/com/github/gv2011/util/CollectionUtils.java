@@ -14,7 +14,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
@@ -30,10 +29,12 @@ import java.util.SortedSet;
 import java.util.Spliterator;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiConsumer;
 import java.util.function.BinaryOperator;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -44,6 +45,8 @@ import java.util.stream.IntStream;
 import java.util.stream.LongStream;
 import java.util.stream.Stream;
 
+import com.github.gv2011.util.ann.NotThreadSafe;
+import com.github.gv2011.util.ex.ThrowingRunnable;
 import com.github.gv2011.util.icol.ICollection;
 import com.github.gv2011.util.icol.ICollections;
 import com.github.gv2011.util.icol.IList;
@@ -486,6 +489,32 @@ public final class CollectionUtils {
     return i -> clazz.isInstance(i) ? Stream.of(clazz.cast(i)) : Stream.empty();
   }
 
+  public static final <E> CloseableIterator<E> closeableIterator(final Iterator<E> it, final ThrowingRunnable closeOperation){
+    return new CloseableIterator<E>(){
+      @Override
+      public boolean hasNext() {return it.hasNext();}
+      @Override
+      public E next() {return it.next();}
+      @Override
+      public void close() {closeOperation.run();}
+    };
+  }
+
+  public static final <E> CloseableSpliterator<E> closeableSpliterator(final Spliterator<E> split, final ThrowingRunnable closeOperation){
+    return new CloseableSpliterator<E>(){
+      @Override
+      public void close() {closeOperation.run();}
+      @Override
+      public boolean tryAdvance(final Consumer<? super E> action) {return split.tryAdvance(action);}
+      @Override
+      public Spliterator<E> trySplit() {return split.trySplit();}
+      @Override
+      public long estimateSize() {return split.estimateSize();}
+      @Override
+      public int characteristics() {return split.characteristics();}
+    };
+  }
+
 
   public static final <T,A,R> Collector<T,A,R> limitingCollector(final Collector<T,A,R> downstream, final long limit){
     final AtomicLong l = new AtomicLong(limit);
@@ -545,7 +574,12 @@ public final class CollectionUtils {
 
 
   public static boolean hasDuplicates(final Collection<?> collection) {
-    return collection.size() != new HashSet<>(collection).size();
+    return duplicates(collection.stream()).hasAny();
+  }
+
+  public static <T> XStream<T> duplicates(final Stream<T> stream) {
+    final Set<T> seen = ConcurrentHashMap.newKeySet();
+    return xStream(stream.filter(e->!seen.add(e)).distinct());
   }
 
   public static <T> XStream<T> asStream(final Supplier<Opt<T>> source) {
@@ -569,5 +603,15 @@ public final class CollectionUtils {
   public static <E> XStream<Pair<Integer,E>> indexStream(final List<E> list) {
     return xStream(IntStream.range(0, list.size()).mapToObj(i->pair(i, list.get(i))));
   }
+
+  public static <E> Holder<E> holder() {
+    return new AtomicHolder<E>();
+  }
+
+  @NotThreadSafe
+  public static <E> Holder<E> simpleHolder() {
+    return new SimpleHolder<E>();
+  }
+
 
 }

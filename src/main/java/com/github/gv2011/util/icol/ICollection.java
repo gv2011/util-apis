@@ -41,6 +41,7 @@ public interface ICollection<E> extends Collection<E>{
 
   <F> ISet<F> map(ThrowingFunction<? super E, ? extends F> mapping);
 
+
   @Override
   @Deprecated
   default boolean add(final E e) {

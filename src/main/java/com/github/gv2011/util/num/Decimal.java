@@ -27,6 +27,7 @@ public interface Decimal extends TypedString<Decimal>{
    * see <a href="https://262.ecma-international.org/11.0/#sec-numeric-types-number-tostring">ECMAScript 6.1.6.1.20
    * Number::toString(x)</a>
    */
+  //TODO: Encode big numbers to String, adapt toEcmaString to be consistent with RFC 8785.
   String toEcmaString();
 
   Intg minusOne();
@@ -70,6 +71,10 @@ public interface Decimal extends TypedString<Decimal>{
   Decimal multiply(Decimal factor);
 
   Decimal divide(Decimal divisor);
+
+  default Decimal divide(final Number divisor){
+    return divide(NumUtils.num(divisor));
+  }
 
   default Decimal multiply(final Intg factor){
     return multiply((Decimal) factor);

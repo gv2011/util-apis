@@ -16,7 +16,7 @@ implements ISortedMap<K,V>{
 
   @Override
   public ISet<Entry<K, V>> entrySet() {
-    return keySet().map(k->pair(k, get(k)));
+    return keySet().mapDistinct(k->pair(k, get(k)));
   }
 
 

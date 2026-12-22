@@ -53,4 +53,6 @@ public interface AnnotationHandler {
 
   boolean annotatedAsKey(Method m);
 
+  String externalName(Method method);
+
 }

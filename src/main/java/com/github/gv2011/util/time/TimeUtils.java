@@ -6,11 +6,12 @@ import static com.github.gv2011.util.ex.Exceptions.staticClass;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.Month;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.time.temporal.IsoFields;
 import java.time.temporal.Temporal;
-import java.time.temporal.WeekFields;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -24,6 +25,7 @@ public class TimeUtils {
   public static final double HOUR = toSeconds(Duration.ofHours(1));
 
   public static final ZoneId UTC = ZoneId.of("UTC");
+  public static final ZoneId CET = ZoneId.of("CET");
 
   public static final DateTimeFormatter DIN_1355_1_DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale.GERMANY);
 
@@ -86,8 +88,8 @@ public class TimeUtils {
     return LocalDate.parse(m.group(3)+"-"+m.group(2)+"-"+m.group(1));
   }
 
-  public static final int week(final LocalDate date){
-    return date.get(WeekFields.ISO.weekOfWeekBasedYear());
+  public static final Week week(final LocalDate date){
+    return new Week(date);
   }
 
   public static final Poller poller(final Duration interval, final Opt<Duration> timeout){
@@ -135,6 +137,14 @@ public class TimeUtils {
 
   public static double duration(final Instant t1, final Instant t2) {
     return toSeconds(Duration.between(t1, t2));
+  }
+
+  public static int numberOfWeeks(final int year) {
+    return LocalDate.of(year, Month.DECEMBER, 28).get(IsoFields.WEEK_OF_WEEK_BASED_YEAR);
+  }
+
+  public static Week lastWeek(final int year) {
+    return new Week(year, numberOfWeeks(year));
   }
 
 }

@@ -15,6 +15,7 @@ module com.github.gv2011.util{
   uses com.github.gv2011.util.icol.ICollectionFactorySupplier;
   uses com.github.gv2011.util.beans.TypeRegistry;
   uses com.github.gv2011.util.json.JsonFactory;
+  uses com.github.gv2011.util.gpath.GPathFactory;
 
   exports com.github.gv2011.util;
   exports com.github.gv2011.util.ann;
@@ -26,6 +27,7 @@ module com.github.gv2011.util{
   exports com.github.gv2011.util.email;
   exports com.github.gv2011.util.ex;
   exports com.github.gv2011.util.filewatch;
+  exports com.github.gv2011.util.gpath;
   exports com.github.gv2011.util.jdbc;
   exports com.github.gv2011.util.html;
   exports com.github.gv2011.util.http;

@@ -22,6 +22,8 @@ import java.util.Map;
 import java.util.Random;
 import java.util.SortedSet;
 import java.util.function.Function;
+import java.util.function.IntPredicate;
+import java.util.function.IntUnaryOperator;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -290,12 +292,20 @@ public final class StringUtils {
   }
 
   public static String firstToLowerCase(final String string) {
+    return adaptFirst(string, Character::isLowerCase, Character::toLowerCase);
+  }
+
+  public static String firstToUpperCase(final String string) {
+    return adaptFirst(string, Character::isUpperCase, Character::toUpperCase);
+  }
+
+  private static String adaptFirst(final String string, final IntPredicate needsNoChange, final IntUnaryOperator f) {
     if(string.isEmpty()) return "";
     else{
       final int cp0 = string.codePointAt(0);
-      if(Character.isLowerCase(cp0)) return string;
+      if(needsNoChange.test(cp0)) return string;
       else return collect(IntStream.concat(
-        IntStream.of(Character.toLowerCase(cp0)),
+        IntStream.of(f.applyAsInt(cp0)),
         string.codePoints().skip(1)
       ));
     }

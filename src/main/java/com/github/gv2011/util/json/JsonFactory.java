@@ -7,15 +7,19 @@ import java.io.Reader;
 import java.io.StringWriter;
 import java.io.Writer;
 import java.math.BigDecimal;
+import java.nio.file.Path;
+import java.time.Instant;
 import java.util.Map.Entry;
 import java.util.function.Function;
 import java.util.stream.Collector;
 
+import com.github.gv2011.util.FileUtils;
 import com.github.gv2011.util.StreamUtils;
 import com.github.gv2011.util.bytes.Bytes;
 import com.github.gv2011.util.ex.ThrowingSupplier;
 import com.github.gv2011.util.icol.IList;
 import com.github.gv2011.util.icol.ISortedMap;
+import com.github.gv2011.util.icol.Opt;
 import com.github.gv2011.util.num.Decimal;
 import com.github.gv2011.util.num.NumUtils;
 import com.github.gv2011.util.serviceloader.Service;
@@ -57,7 +61,7 @@ public interface JsonFactory {
     final Function<? super T, JsonNode> valueMapper
   );
 
-  JsonNode emptyList();
+  JsonList emptyList();
 
 
   Collector<Entry<String,JsonNode>, ?, JsonObject> toJsonObject();
@@ -69,6 +73,10 @@ public interface JsonFactory {
   JsonNull jsonNull();
 
   JsonString primitive(String s);
+
+  default JsonString primitive(final Instant time){
+    return primitive(time.toString());
+  }
 
   JsonString primitive(Bytes b);
 
@@ -88,6 +96,8 @@ public interface JsonFactory {
 
   JsonBoolean primitive(boolean b);
 
-
+  default Opt<JsonNode> tryDeserialize(final Path file){
+    return FileUtils.tryReadText(file).map(this::deserialize);
+  }
 
 }

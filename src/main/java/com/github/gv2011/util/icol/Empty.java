@@ -118,6 +118,12 @@ public interface Empty<E> extends Opt<E>{
     return (Empty<U>) this;
   }
 
+  @SuppressWarnings("unchecked")
+  @Override
+  default <U> ISet<U> mapDistinct(final ThrowingFunction<? super E, ? extends U> mapper) {
+    return (Empty<U>) this;
+  }
+
   @Override
   default Empty<E> ifPresentDo(final ThrowingConsumer<? super E> consumer) {
     return this;

@@ -1,8 +1,6 @@
 package com.github.gv2011.util;
 
 import static com.github.gv2011.util.CollectionUtils.pair;
-
-
 import static com.github.gv2011.util.ex.Exceptions.staticClass;
 import static com.github.gv2011.util.icol.ICollections.listOf;
 
@@ -74,6 +72,11 @@ public final class Comparison {
     final int diff = c1.compareTo(c2);
     assert (diff==0)==(c1.equals(c2));
     return diff<=0?c1:c2;
+  }
+
+  @SafeVarargs
+  public static <T, C> C min(final Function<T,C> mapper, final T t1, final T... more){
+    return XStream.of(t1).concat(XStream.of(more)).map(mapper).tryGetMin().get();
   }
 
   public static <C extends Comparable<C>> C max(final C c1, final C c2){
@@ -239,5 +242,6 @@ public final class Comparison {
       return OBJECT_COMPARATOR_INTERNAL.compare(o1, o2);
     }
   }
+
 
 }

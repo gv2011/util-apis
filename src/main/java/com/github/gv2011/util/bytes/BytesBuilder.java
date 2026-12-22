@@ -115,11 +115,7 @@ public final class BytesBuilder extends FilterOutputStream implements Builder<By
         result = new FileBackedBytesImp(
           tmpFile,
           hashCode,
-          ( beanBuilder(HashAndSize.class)
-            .set(HashAndSize::size).to(count)
-            .set(HashAndSize::hash).to(hash)
-            .build()
-          )
+          HashAndSize.create(hash, count)
         );
       }else{
         result = ArrayBytes.create(bos.toByteArray(), hash);

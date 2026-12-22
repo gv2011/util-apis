@@ -12,6 +12,7 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
+import com.github.gv2011.util.ann.Nullable;
 import com.github.gv2011.util.ex.ThrowingFunction;
 import com.github.gv2011.util.ex.ThrowingSupplier;
 
@@ -69,6 +70,11 @@ public abstract class Ref<E> implements Single<E>{
   }
 
   @Override
+  public @Nullable E orNull() {
+    return get();
+  }
+
+  @Override
   public final E orElseGet(final ThrowingSupplier<? extends E> supplier) {
     return get();
   }
@@ -86,6 +92,11 @@ public abstract class Ref<E> implements Single<E>{
   @Override
   public <F> Single<F> map(final ThrowingFunction<? super E, ? extends F> mapping) {
     return ICollections.single(mapping.apply(get()));
+  }
+
+  @Override
+  public <F> ISet<F> mapDistinct(final ThrowingFunction<? super E, ? extends F> mapping) {
+    return map(mapping);
   }
 
   @Override

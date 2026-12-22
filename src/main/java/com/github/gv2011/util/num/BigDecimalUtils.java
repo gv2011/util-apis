@@ -48,6 +48,11 @@ public final class BigDecimalUtils {
     return canonical(dec).equals(dec);
   }
 
+
+  /**
+   * @param canonical bigDecimal
+   * @return ECMA compliant String representation
+   */
   public static final String toEcmaString(final BigDecimal bigDecimal) {
     assert BigDecimalUtils.isCanonical(bigDecimal);
     final String result;
@@ -81,7 +86,7 @@ public final class BigDecimalUtils {
   }
 
   private static final String expStr(final int e){
-    return 'e' + (e>=0?"+":"") + e;
+    return 'e' + (e>=0 ? ('+' + Integer.toString(e)) : Integer.toString(e));
   }
 
   public static BigDecimal toEngineering(final BigDecimal dec){

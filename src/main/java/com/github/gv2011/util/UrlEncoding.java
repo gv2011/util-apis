@@ -48,8 +48,8 @@ public final class UrlEncoding {
     if(fragment!=-1) raw = raw.substring(0, fragment);
     return StringUtils.split(raw, '/').stream().map(UrlEncoding::decode).collect(ICollections.toPath());
   }
-  
-  public static String encodePathElement(String pathElement){
+
+  public static String encodePathElement(final String pathElement){
     return pathElement.codePoints()
       .flatMap(cp->encodeChar(cp))
       .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append)
@@ -57,7 +57,7 @@ public final class UrlEncoding {
     ;
   }
 
-  private static IntStream encodeChar(int cp) {
+  private static IntStream encodeChar(final int cp) {
     if(cp>='a' && cp<='z' || cp>='A' && cp<='Z' || cp>='0' && cp<='9' || cp=='-' || cp=='.' || cp=='_' || cp=='~'){
       return IntStream.of(cp);
     }
@@ -70,7 +70,7 @@ public final class UrlEncoding {
     }
   }
 
-  public static String encodePath(Path path) {
+  public static String encodePath(final Path path) {
     return path.stream().map(UrlEncoding::encodePathElement).collect(joining("/"));
   }
 

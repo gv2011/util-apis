@@ -147,6 +147,11 @@ public interface Single<E> extends Opt<E>{
   }
 
   @Override
+  default E orNull() {
+    return get();
+  }
+
+  @Override
   default boolean isEmpty() {
     return false;
   }

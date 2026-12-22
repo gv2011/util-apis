@@ -18,4 +18,8 @@ public interface UrlBuilder {
 
   URI build();
 
+  UrlBuilder addQueryParameter(String name, String value);
+
+  UrlBuilder addPathElements(String... elements);
+
 }

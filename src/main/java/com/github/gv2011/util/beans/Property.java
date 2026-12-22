@@ -6,6 +6,8 @@ public interface Property<V> {
 
     String name();
 
+    String externalName();
+
     Type<V> type();
 
     Opt<V> defaultValue();

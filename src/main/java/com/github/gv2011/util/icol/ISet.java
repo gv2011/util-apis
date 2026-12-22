@@ -7,6 +7,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 import com.github.gv2011.util.XStream;
+import com.github.gv2011.util.ex.ThrowingFunction;
 
 public interface ISet<E> extends Set<E>, ICollectionG<E, ISet<E>>, ICollection<E>{
 
@@ -61,6 +62,12 @@ public interface ISet<E> extends Set<E>, ICollectionG<E, ISet<E>>, ICollection<E
   default ISet<E> join(final Collection<? extends E> other) {
     return parallelStream().concat(other.parallelStream().unordered()).collect(toISet());
   }
+
+  /**
+   * The mapping must guarantee distinct values for the elements of this collection,
+   * the resulting set thus has the same size as this set.
+   */
+  <F> ISet<F> mapDistinct(final ThrowingFunction<? super E, ? extends F> mapping);
 
   @Deprecated
   @Override
